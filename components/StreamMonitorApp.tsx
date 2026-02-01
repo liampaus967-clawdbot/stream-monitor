@@ -236,20 +236,45 @@ const StreamMonitorApp: React.FC = () => {
         onClick={toggleMapStyle}
         style={{
           position: "absolute",
-          top: 10,
+          top: 16,
           right: 60,
-          padding: "8px 12px",
-          backgroundColor: "rgba(255,255,255,0.95)",
-          border: "none",
-          borderRadius: "4px",
+          padding: "10px 16px",
+          background: "rgba(15, 23, 42, 0.9)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          border: "1px solid rgba(255, 255, 255, 0.1)",
+          borderRadius: 12,
           cursor: "pointer",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
-          fontSize: "12px",
+          boxShadow: "0 4px 16px rgba(0,0,0,0.2)",
+          fontSize: 12,
           fontWeight: 600,
+          color: "#fff",
           zIndex: 10,
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          transition: "all 0.15s ease",
         }}
+        onMouseEnter={(e) => e.currentTarget.style.background = "rgba(30, 41, 59, 0.95)"}
+        onMouseLeave={(e) => e.currentTarget.style.background = "rgba(15, 23, 42, 0.9)"}
       >
-        {mapStyle === MAP_STYLES.DARK ? "Satellite" : "Dark"}
+        {mapStyle === MAP_STYLES.DARK ? (
+          <>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a15 15 0 0 0 4 10 15 15 0 0 0 -4 10" />
+              <path d="M2 12h20" />
+            </svg>
+            Satellite
+          </>
+        ) : (
+          <>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            Dark
+          </>
+        )}
       </button>
     </div>
   );

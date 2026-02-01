@@ -1,5 +1,4 @@
 import React from "react";
-import { Paper, Box, Typography, Divider, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import type { ColorMode } from "@/components/StreamMonitorApp";
 
 interface LegendItem {
@@ -8,77 +7,34 @@ interface LegendItem {
 }
 
 const flowStatusItems: LegendItem[] = [
-  { label: "Much Above Normal (95-100%)", color: "#00008B" },
+  { label: "Much Above (95-100%)", color: "#00008B" },
   { label: "Above Normal (75-95%)", color: "#4169E1" },
-  { label: "Normal (25-75%)", color: "#32CD32" },
-  { label: "Below Normal (5-25%)", color: "#FF6347" },
-  { label: "Much Below Normal (0-5%)", color: "#8B0000" },
+  { label: "Normal (25-75%)", color: "#22c55e" },
+  { label: "Below Normal (5-25%)", color: "#f97316" },
+  { label: "Much Below (0-5%)", color: "#dc2626" },
 ];
 
 const trendStatusItems: LegendItem[] = [
-  { label: "Rising", color: "#ef4444" },
-  { label: "Falling", color: "#22c55e" },
-  { label: "Stable", color: "rgb(173, 163, 70)" },
+  { label: "Rising", color: "#22c55e" },
+  { label: "Stable", color: "#a3a3a3" },
+  { label: "Falling", color: "#ef4444" },
 ];
 
 const waterTempItems: LegendItem[] = [
-  { label: "> 86°F (Very Hot)", color: "#dc2626" },
-  { label: "77-86°F (Hot)", color: "#f97316" },
-  { label: "68-77°F (Warm)", color: "#eab308" },
-  { label: "59-68°F (Moderate)", color: "#22c55e" },
-  { label: "50-59°F (Cool)", color: "#06b6d4" },
-  { label: "41-50°F (Cold)", color: "#3b82f6" },
-  { label: "< 41°F (Very Cold)", color: "#1e40af" },
+  { label: "> 86°F Very Hot", color: "#dc2626" },
+  { label: "77-86°F Hot", color: "#f97316" },
+  { label: "68-77°F Warm", color: "#eab308" },
+  { label: "59-68°F Moderate", color: "#22c55e" },
+  { label: "50-59°F Cool", color: "#06b6d4" },
+  { label: "41-50°F Cold", color: "#3b82f6" },
+  { label: "< 41°F Very Cold", color: "#1e40af" },
 ];
 
 const waterTempTrendItems: LegendItem[] = [
   { label: "Warming", color: "#ef4444" },
+  { label: "Stable", color: "#a3a3a3" },
   { label: "Cooling", color: "#3b82f6" },
-  { label: "Stable", color: "rgb(173, 163, 70)" },
 ];
-
-interface LegendSectionProps {
-  title: string;
-  items: LegendItem[];
-}
-
-const LegendSection: React.FC<LegendSectionProps> = ({ title, items }) => (
-  <Box sx={{ mb: 1.5 }}>
-    <Typography
-      variant="caption"
-      sx={{ fontWeight: 600, color: "#666", textTransform: "uppercase" }}
-    >
-      {title}
-    </Typography>
-    <Box sx={{ mt: 0.5 }}>
-      {items.map((item) => (
-        <Box
-          key={item.label}
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            py: 0.25,
-          }}
-        >
-          <Box
-            sx={{
-              width: 14,
-              height: 14,
-              borderRadius: "50%",
-              backgroundColor: item.color,
-              border: "1px solid rgba(0,0,0,0.2)",
-              flexShrink: 0,
-            }}
-          />
-          <Typography variant="caption" sx={{ fontSize: "0.7rem" }}>
-            {item.label}
-          </Typography>
-        </Box>
-      ))}
-    </Box>
-  </Box>
-);
 
 interface LegendProps {
   showDrought?: boolean;
@@ -87,148 +43,173 @@ interface LegendProps {
   onColorModeChange?: (mode: ColorMode) => void;
 }
 
-const getLegendTitle = (colorMode: ColorMode): string => {
-  switch (colorMode) {
-    case "flow_status":
-      return "Flow Status";
-    case "trend":
-      return "Flow Trend";
-    case "water_temp":
-      return "Water Temperature";
-    case "water_temp_trend":
-      return "Temp Trend";
-    default:
-      return "Status";
-  }
-};
-
-const getLegendItems = (colorMode: ColorMode): { title: string; items: LegendItem[] } => {
-  switch (colorMode) {
-    case "flow_status":
-      return { title: "Flow Percentile", items: flowStatusItems };
-    case "trend":
-      return { title: "Trend Direction", items: trendStatusItems };
-    case "water_temp":
-      return { title: "Temperature Range", items: waterTempItems };
-    case "water_temp_trend":
-      return { title: "Temperature Trend", items: waterTempTrendItems };
-    default:
-      return { title: "Flow Percentile", items: flowStatusItems };
-  }
-};
-
-const getFooterText = (colorMode: ColorMode): string => {
-  switch (colorMode) {
-    case "flow_status":
-      return "Based on historical percentiles";
-    case "trend":
-      return "Based on 48-hour flow analysis";
-    case "water_temp":
-      return "Current water temperature (°F)";
-    case "water_temp_trend":
-      return "Based on 48-hour temp analysis";
-    default:
-      return "";
-  }
+const modeConfig: Record<ColorMode, { title: string; icon: string; items: LegendItem[]; footer: string }> = {
+  flow_status: {
+    title: "Flow Status",
+    icon: "💧",
+    items: flowStatusItems,
+    footer: "Based on historical percentiles",
+  },
+  trend: {
+    title: "Flow Trend",
+    icon: "📈",
+    items: trendStatusItems,
+    footer: "48-hour flow analysis",
+  },
+  water_temp: {
+    title: "Water Temp",
+    icon: "🌡️",
+    items: waterTempItems,
+    footer: "Current temperature (°F)",
+  },
+  water_temp_trend: {
+    title: "Temp Trend",
+    icon: "🔥",
+    items: waterTempTrendItems,
+    footer: "48-hour temp analysis",
+  },
 };
 
 const Legend: React.FC<LegendProps> = ({
   colorMode = "flow_status",
   onColorModeChange,
 }) => {
-  const legendData = getLegendItems(colorMode);
-
-  const handleModeChange = (
-    _event: React.MouseEvent<HTMLElement>,
-    newMode: ColorMode | null
-  ) => {
-    if (newMode !== null && onColorModeChange) {
-      onColorModeChange(newMode);
-    }
-  };
+  const config = modeConfig[colorMode];
+  const modes: ColorMode[] = ["flow_status", "trend", "water_temp", "water_temp_trend"];
 
   return (
-    <Paper
-      elevation={3}
-      sx={{
+    <div
+      style={{
         position: "absolute",
         bottom: 40,
-        left: 10,
-        p: 1.5,
-        borderRadius: 2,
-        background: "rgba(255,255,255,0.95)",
-        backdropFilter: "blur(10px)",
+        left: 16,
+        borderRadius: 16,
+        background: "rgba(255, 255, 255, 0.95)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        border: "1px solid rgba(0, 0, 0, 0.06)",
         zIndex: 10,
-        maxWidth: 240,
-        maxHeight: "70vh",
-        overflowY: "auto",
+        width: 200,
+        overflow: "hidden",
+        boxShadow: "0 4px 24px rgba(0, 0, 0, 0.12)",
       }}
     >
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          mb: 1,
+      {/* Header */}
+      <div
+        style={{
+          padding: "14px 16px 12px",
+          borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
+          background: "rgba(0, 0, 0, 0.02)",
         }}
       >
-        <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-          {getLegendTitle(colorMode)}
-        </Typography>
-      </Box>
+        <div style={{ 
+          fontSize: 14, 
+          fontWeight: 600, 
+          color: "#0f172a",
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+        }}>
+          <span>{config.icon}</span>
+          {config.title}
+        </div>
+      </div>
 
+      {/* Mode Switcher */}
       {onColorModeChange && (
-        <Box sx={{ mb: 1.5 }}>
-          <ToggleButtonGroup
-            value={colorMode}
-            exclusive
-            onChange={handleModeChange}
-            size="small"
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 0.5,
-              "& .MuiToggleButton-root": {
-                fontSize: "0.65rem",
-                padding: "4px 8px",
-                textTransform: "none",
-                border: "1px solid #ccc",
-                "&.Mui-selected": {
-                  backgroundColor: "#4169E1",
-                  color: "#fff",
-                  "&:hover": {
-                    backgroundColor: "#3158c9",
-                  },
-                },
-              },
-            }}
-          >
-            <ToggleButton value="flow_status">
-              Flow
-            </ToggleButton>
-            <ToggleButton value="trend">
-              Trend
-            </ToggleButton>
-            <ToggleButton value="water_temp">
-              Temp
-            </ToggleButton>
-            <ToggleButton value="water_temp_trend">
-              Temp Trend
-            </ToggleButton>
-          </ToggleButtonGroup>
-        </Box>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: 4,
+            padding: "10px 12px",
+            borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
+          }}
+        >
+          {modes.map((mode) => {
+            const isActive = mode === colorMode;
+            const labels: Record<ColorMode, string> = {
+              flow_status: "Flow",
+              trend: "Trend",
+              water_temp: "Temp",
+              water_temp_trend: "T.Trnd",
+            };
+            return (
+              <button
+                key={mode}
+                onClick={() => onColorModeChange(mode)}
+                style={{
+                  padding: "6px 4px",
+                  borderRadius: 8,
+                  border: "none",
+                  fontSize: 10,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
+                  background: isActive 
+                    ? "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)" 
+                    : "rgba(0, 0, 0, 0.04)",
+                  color: isActive ? "#fff" : "#64748b",
+                  boxShadow: isActive ? "0 2px 8px rgba(59, 130, 246, 0.3)" : "none",
+                }}
+              >
+                {labels[mode]}
+              </button>
+            );
+          })}
+        </div>
       )}
 
-      <LegendSection title={legendData.title} items={legendData.items} />
+      {/* Legend Items */}
+      <div style={{ padding: "12px 16px" }}>
+        {config.items.map((item, idx) => (
+          <div
+            key={item.label}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "5px 0",
+            }}
+          >
+            <div
+              style={{
+                width: 12,
+                height: 12,
+                borderRadius: 6,
+                background: item.color,
+                boxShadow: `0 2px 6px ${item.color}40`,
+                flexShrink: 0,
+              }}
+            />
+            <span style={{ 
+              fontSize: 11, 
+              color: "#475569",
+              fontWeight: 500,
+            }}>
+              {item.label}
+            </span>
+          </div>
+        ))}
+      </div>
 
-      <Divider sx={{ my: 1 }} />
-      <Typography
-        variant="caption"
-        sx={{ fontSize: "0.65rem", color: "#888", display: "block" }}
+      {/* Footer */}
+      <div
+        style={{
+          padding: "10px 16px",
+          borderTop: "1px solid rgba(0, 0, 0, 0.06)",
+          background: "rgba(0, 0, 0, 0.02)",
+        }}
       >
-        {getFooterText(colorMode)}
-      </Typography>
-    </Paper>
+        <div style={{ 
+          fontSize: 10, 
+          color: "#94a3b8",
+          fontWeight: 500,
+        }}>
+          {config.footer}
+        </div>
+      </div>
+    </div>
   );
 };
 

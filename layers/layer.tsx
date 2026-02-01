@@ -40,11 +40,11 @@ type MapboxMap = any;
 // Color expression for flow status (default mode)
 export const getFlowStatusColorExpression = (): any => [
   "case",
-  ["==", ["feature-state", "flow_status"], "Much Below Normal"], "#8B0000",
-  ["==", ["feature-state", "flow_status"], "Below Normal"], "#FF6347",
-  ["==", ["feature-state", "flow_status"], "Normal"], "#32CD32",
-  ["==", ["feature-state", "flow_status"], "Above Normal"], "#4169E1",
-  ["==", ["feature-state", "flow_status"], "Much Above Normal"], "#00008B",
+  ["==", ["feature-state", "flow_status"], "Much Below Normal"], "#dc2626",
+  ["==", ["feature-state", "flow_status"], "Below Normal"], "#f97316",
+  ["==", ["feature-state", "flow_status"], "Normal"], "#22c55e",
+  ["==", ["feature-state", "flow_status"], "Above Normal"], "#3b82f6",
+  ["==", ["feature-state", "flow_status"], "Much Above Normal"], "#1e40af",
   "rgba(0, 0, 0, 0)", // Default transparent
 ];
 
@@ -423,10 +423,11 @@ export const flowGaugeHighlightLayer: LayerProps = {
   "source-layer": "937c26bd5b033f074a6e",
   filter: ["==", ["get", "site_Id"], ""],
   paint: {
-    "circle-radius": 18,
+    "circle-radius": 20,
     "circle-color": "transparent",
     "circle-stroke-width": 3,
-    "circle-stroke-color": "#FFD700",
-    "circle-stroke-opacity": 0.9,
+    "circle-stroke-color": "#fff",
+    "circle-stroke-opacity": 1,
+    "circle-blur": 0.15,
   },
 };
